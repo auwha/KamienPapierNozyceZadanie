@@ -5,8 +5,26 @@ import org.junit.jupiter.api.Test;
 public class GraTest {
 
     @Test
-    public static void zwrociTabliceZnakow() {
+    public void zwrociTabliceZnakow() {
         Gra gra = new Gra("A Y");
-        Assertions.
+        Assertions.assertArrayEquals(new char[]{'A', 'Y'}, gra.zwrocTabliceZnakow());
+    }
+
+    @Test
+    public void zwrociZamienionyZnak() {
+        Gra gra = new Gra("B Z");
+        char[] znaki = gra.zamienZnakiWTablicy(gra.zwrocTabliceZnakow());
+
+        Assertions.assertEquals('P', znaki[0]);
+        Assertions.assertEquals('N', znaki[1]);
+    }
+
+    @Test
+    public void obliczWynikRundy() {
+        Gra gra = new Gra("A Y");
+        char[] znaki = gra.zamienZnakiWTablicy(gra.zwrocTabliceZnakow());
+        int wynik = gra.obliczWynikDlaZnakow(znaki, gra.obliczWynikRundy(znaki));
+
+        Assertions.assertEquals(8, wynik);
     }
 }
