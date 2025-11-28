@@ -6,8 +6,8 @@ public class Gra {
         this.runda = runda;
     }
 
-    public char[] zwrocTabliceZnakow(String znaki) {
-        return znaki.toCharArray();
+    public char[] zwrocTabliceZnakow() {
+        return runda.replace(" ", "").toCharArray();
     }
 
     public char zamienZnaki(char znak) {
@@ -35,7 +35,7 @@ public class Gra {
         return znaki;
     }
 
-    public int obliczWynikGry(char[] znaki) {
+    public int obliczWynikRundy(char[] znaki) {
         if (znaki[0] == znaki[1])
             return 3;
         switch (znaki[0]) {
