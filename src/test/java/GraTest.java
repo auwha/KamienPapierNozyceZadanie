@@ -1,4 +1,5 @@
 import org.example.Gra;
+import org.example.Main;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -20,11 +21,18 @@ public class GraTest {
     }
 
     @Test
-    public void obliczWynikRundy() {
+    public void zwrociWynikRundy() {
         Gra gra = new Gra("A Y");
         char[] znaki = gra.zamienZnakiWTablicy(gra.zwrocTabliceZnakow());
         int wynik = gra.obliczWynikDlaZnakow(znaki, gra.obliczWynikRundy(znaki));
 
         Assertions.assertEquals(8, wynik);
+    }
+
+    @Test
+    public void zwrociWynikGry() {
+        int wynik = Main.zacznijGre();
+
+        Assertions.assertEquals(23, wynik);
     }
 }
